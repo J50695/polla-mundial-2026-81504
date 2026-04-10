@@ -1,0 +1,205 @@
+"use client";
+
+import { useState } from "react";
+import { Card, CardHeader, CardTitle } from "@/components/ui/Card";
+import { Button } from "@/components/ui/Button";
+import { Input } from "@/components/ui/Input";
+import { Badge } from "@/components/ui/Badge";
+import { formatCOP } from "@/lib/utils";
+
+const ENTRY_FEE = 150_000;
+
+type Step = "form" | "payment" | "done";
+
+interface FormData {
+  name: string;
+  email: string;
+  whatsapp: string;
+  payment_reference: string;
+}
+
+export default function RegisterPage() {
+  const [step, setStep] = useState<Step>("form");
+  const [loading, setLoading] = useState(false);
+  const [errors, setErrors] = useState<Partial<FormData>>({});
+  const [form, setForm] = useState<FormData>({
+    name: "",
+    email: "",
+    whatsapp: "",
+    payment_reference: "",
+  });
+  const [registrationToken, setRegistrationToken] = useState("");
+  const [apiError, setApiError] = useState("");
+
+  function set(field: keyof FormData, val: string) {
+    setForm((f) => ({ ...f, [field]: val }));
+    setErrors((e) => ({ ...e, [field]: "" }));
+  }
+
+  function validateForm() {
+    const errs: Partial<FormData> = {};
+    if (!form.name.trim()) errs.name = "Nombre requerido";
+    if (!form.email.trim() || !/\S+@\S+\.\S+/.test(form.email))
+      errs.email = "Email válido requerido";
+    if (!form.whatsapp.trim()) errs.whatsapp = "WhatsApp requerido";
+    if (!form.payment_reference.trim())
+      errs.payment_reference = "Ingresa la referencia de tu pago";
+    return errs;
+  }
+
+  async function handleSubmit(e: React.FormEvent) {
+    e.preventDefault();
+    const errs = validateForm();
+    if (Object.keys(errs).length > 0) {
+      setErrors(errs);
+      return;
+    }
+
+    setLoading(true);
+    setApiError("");
+
+    try {
+      const res = await fetch("/api/register", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(form),
+      });
+
+      const data = await res.json();
+
+      if (!res.ok) {
+        setApiError(data.error ?? "Error al registrarte. Intenta de nuevo.");
+        return;
+      }
+
+      setRegistrationToken(data.token);
+      setStep("done");
+    } catch {
+      setApiError("Error de conexión. Intenta de nuevo.");
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  const predLink =
+    typeof window !== "undefined"
+      ? `${window.location.origin}/predict/${registrationToken}`
+      : `/predict/${registrationToken}`;
+
+  return (
+    <div className="max-w-lg mx-auto px-4 py-12">
+      {step === "done" ? (
+        <Card glow>
+          <div className="text-center space-y-4">
+            <div className="text-5xl">🎉</div>
+            <h1 className="text-2xl font-black text-white">¡Inscripción recibida!</h1>
+            <p className="text-white/60 text-sm leading-relaxed">
+              Tu inscripción está pendiente de confirmación de pago. Una vez confirmada,
+              podrás ingresar tus predicciones usando el enlace de abajo.
+            </p>
+
+            <div className="rounded-xl border border-amber-400/30 bg-amber-400/10 p-4 text-left">
+              <p className="text-xs text-amber-400 font-semibold mb-2">Tu enlace de predicciones:</p>
+              <p className="text-xs text-white font-mono break-all">{predLink}</p>
+            </div>
+
+            <p className="text-xs text-white/40">
+              Guarda este enlace — te lo enviaremos también por email y WhatsApp una vez confirmemos tu pago.
+            </p>
+
+            <div className="space-y-2 text-sm text-white/60 bg-white/5 rounded-xl p-4 text-left">
+              <p className="font-semibold text-white mb-2">Datos de pago:</p>
+              <p>Banco: <span className="text-white">Bancolombia</span></p>
+              <p>Tipo: <span className="text-white">Cuenta de Ahorros</span></p>
+              <p>Número: <span className="text-white font-mono">1012-2350967</span></p>
+              <p>Nombre: <span className="text-white">William Marin</span></p>
+              <p>Valor: <span className="text-amber-400 font-bold">{formatCOP(ENTRY_FEE)}</span></p>
+            </div>
+          </div>
+        </Card>
+      ) : (
+        <form onSubmit={handleSubmit} className="space-y-6">
+          <div className="text-center">
+            <Badge variant="gold" className="mb-4">Inscripción · {formatCOP(ENTRY_FEE)}</Badge>
+            <h1 className="text-3xl font-black text-white">Inscríbete</h1>
+            <p className="text-white/50 text-sm mt-2">
+              Completa el formulario. Una vez confirmemos tu pago, recibirás tu enlace de predicciones.
+            </p>
+          </div>
+
+          <Card>
+            <CardHeader>
+              <CardTitle>Tus datos</CardTitle>
+            </CardHeader>
+            <div className="space-y-4">
+              <Input
+                id="name"
+                label="Nombre completo"
+                placeholder="Juan Pérez"
+                value={form.name}
+                onChange={(e) => set("name", e.target.value)}
+                error={errors.name}
+              />
+              <Input
+                id="email"
+                type="email"
+                label="Email"
+                placeholder="juan@email.com"
+                value={form.email}
+                onChange={(e) => set("email", e.target.value)}
+                error={errors.email}
+              />
+              <Input
+                id="whatsapp"
+                type="tel"
+                label="WhatsApp (con código de país)"
+                placeholder="+57 300 000 0000"
+                value={form.whatsapp}
+                onChange={(e) => set("whatsapp", e.target.value)}
+                error={errors.whatsapp}
+              />
+            </div>
+          </Card>
+
+          <Card>
+            <CardHeader>
+              <CardTitle>Confirma tu pago</CardTitle>
+            </CardHeader>
+            <div className="space-y-4">
+              <div className="rounded-xl bg-white/5 border border-white/10 p-4 text-sm space-y-2 text-white/70">
+                <p>Banco: <span className="text-white font-medium">Bancolombia</span></p>
+                <p>Tipo: <span className="text-white font-medium">Cuenta de Ahorros</span></p>
+                <p>Número: <span className="text-white font-mono font-medium">1012-2350967</span></p>
+                <p>Nombre: <span className="text-white font-medium">William Marin</span></p>
+                <p>Valor: <span className="text-amber-400 font-black text-base">{formatCOP(ENTRY_FEE)}</span></p>
+              </div>
+              <Input
+                id="payment_reference"
+                label="Referencia o número de transacción"
+                placeholder="Ej: 1234567890"
+                value={form.payment_reference}
+                onChange={(e) => set("payment_reference", e.target.value)}
+                error={errors.payment_reference}
+                helper="El número de confirmación que te da Bancolombia al consignar"
+              />
+            </div>
+          </Card>
+
+          {apiError && (
+            <p className="text-red-400 text-sm text-center bg-red-400/10 rounded-xl py-2">
+              {apiError}
+            </p>
+          )}
+
+          <Button type="submit" size="lg" loading={loading} className="w-full">
+            Inscribirme al Mundial 2026
+          </Button>
+
+          <p className="text-center text-xs text-white/30">
+            Puedes inscribirte varias veces — cada inscripción es independiente y requiere pago por separado.
+          </p>
+        </form>
+      )}
+    </div>
+  );
+}

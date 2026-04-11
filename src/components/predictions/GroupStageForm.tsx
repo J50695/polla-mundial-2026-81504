@@ -74,6 +74,7 @@ export function GroupStageForm({
             <button
               key={g}
               onClick={() => setActiveGroup(g)}
+              translate="no"
               className={cn(
                 "w-9 h-9 rounded-lg text-sm font-bold transition-all relative",
                 activeGroup === g
@@ -81,7 +82,7 @@ export function GroupStageForm({
                   : "bg-white/10 text-white/70 hover:bg-white/20"
               )}
             >
-              {g}
+              <span translate="no">{g}</span>
               {filled && (
                 <span className="absolute -top-1 -right-1 w-2 h-2 rounded-full bg-emerald-400" />
               )}

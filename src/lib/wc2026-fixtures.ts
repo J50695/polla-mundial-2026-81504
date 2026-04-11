@@ -6,47 +6,109 @@ import type { Match, Phase } from "@/types";
 // placeholders ("TBD") for unannounced slots.
 
 export const WC2026_GROUPS: Record<string, string[]> = {
-  A: ["Mexico", "TBD-A2", "TBD-A3", "TBD-A4"],
-  B: ["USA", "TBD-B2", "TBD-B3", "TBD-B4"],
-  C: ["Canada", "TBD-C2", "TBD-C3", "TBD-C4"],
-  D: ["Argentina", "TBD-D2", "TBD-D3", "TBD-D4"],
-  E: ["Brazil", "TBD-E2", "TBD-E3", "TBD-E4"],
-  F: ["France", "TBD-F2", "TBD-F3", "TBD-F4"],
-  G: ["Spain", "TBD-G2", "TBD-G3", "TBD-G4"],
-  H: ["England", "TBD-H2", "TBD-H3", "TBD-H4"],
-  I: ["Portugal", "Colombia", "TBD-I3", "TBD-I4"],
-  J: ["Germany", "TBD-J2", "TBD-J3", "TBD-J4"],
-  K: ["Netherlands", "TBD-K2", "TBD-K3", "TBD-K4"],
-  L: ["Uruguay", "TBD-L2", "TBD-L3", "TBD-L4"],
+  A: ["Mexico", "South Africa", "South Korea", "Czech Republic"],
+  B: ["Canada", "Bosnia and Herzegovina", "Qatar", "Switzerland"],
+  C: ["Brazil", "Morocco", "Haiti", "Scotland"],
+  D: ["USA", "Paraguay", "Australia", "Turkey"],
+  E: ["Germany", "Ecuador", "Ivory Coast", "Curaçao"],
+  F: ["Netherlands", "Japan", "Sweden", "Tunisia"],
+  G: ["Belgium", "Egypt", "Iran", "New Zealand"],
+  H: ["Spain", "Uruguay", "Saudi Arabia", "Cape Verde"],
+  I: ["France", "Senegal", "Norway", "Iraq"],
+  J: ["Argentina", "Austria", "Algeria", "Jordan"],
+  K: ["Portugal", "Colombia", "DR Congo", "Uzbekistan"],
+  L: ["England", "Croatia", "Ghana", "Panama"],
 };
 
 export const TEAM_FLAGS: Record<string, string> = {
+  // Group A
   Mexico: "🇲🇽",
-  USA: "🇺🇸",
+  "South Africa": "🇿🇦",
+  "South Korea": "🇰🇷",
+  "Czech Republic": "🇨🇿",
+  // Group B
   Canada: "🇨🇦",
-  Argentina: "🇦🇷",
+  "Bosnia and Herzegovina": "🇧🇦",
+  Qatar: "🇶🇦",
+  Switzerland: "🇨🇭",
+  // Group C
   Brazil: "🇧🇷",
-  France: "🇫🇷",
+  Morocco: "🇲🇦",
+  Haiti: "🇭🇹",
+  Scotland: "🏴󠁧󠁢󠁳󠁣󠁴󠁿",
+  // Group D
+  USA: "🇺🇸",
+  Paraguay: "🇵🇾",
+  Australia: "🇦🇺",
+  Turkey: "🇹🇷",
+  // Group E
+  Germany: "🇩🇪",
+  Ecuador: "🇪🇨",
+  "Ivory Coast": "🇨🇮",
+  "Curaçao": "🇨🇼",
+  // Group F
+  Netherlands: "🇳🇱",
+  Japan: "🇯🇵",
+  Sweden: "🇸🇪",
+  Tunisia: "🇹🇳",
+  // Group G
+  Belgium: "🇧🇪",
+  Egypt: "🇪🇬",
+  Iran: "🇮🇷",
+  "New Zealand": "🇳🇿",
+  // Group H
   Spain: "🇪🇸",
-  England: "🏴󠁧󠁢󠁥󠁮󠁧󠁿",
+  Uruguay: "🇺🇾",
+  "Saudi Arabia": "🇸🇦",
+  "Cape Verde": "🇨🇻",
+  // Group I
+  France: "🇫🇷",
+  Senegal: "🇸🇳",
+  Norway: "🇳🇴",
+  Iraq: "🇮🇶",
+  // Group J
+  Argentina: "🇦🇷",
+  Austria: "🇦🇹",
+  Algeria: "🇩🇿",
+  Jordan: "🇯🇴",
+  // Group K
   Portugal: "🇵🇹",
   Colombia: "🇨🇴",
-  Germany: "🇩🇪",
-  Netherlands: "🇳🇱",
-  Uruguay: "🇺🇾",
-  // add more as the draw is confirmed
+  "DR Congo": "🇨🇩",
+  Uzbekistan: "🇺🇿",
+  // Group L
+  England: "🏴󠁧󠁢󠁥󠁮󠁧󠁿",
+  Croatia: "🇭🇷",
+  Ghana: "🇬🇭",
+  Panama: "🇵🇦",
 };
 
-// All 48 qualified teams (update once draw is confirmed June 2025)
+// All 48 qualified teams — confirmed from official WC2026 draw
 export const ALL_TEAMS: string[] = [
-  "Argentina", "Brazil", "France", "Spain", "England", "Portugal",
-  "Germany", "Netherlands", "Belgium", "Croatia", "Italy", "Switzerland",
-  "Denmark", "Austria", "Turkey", "Poland", "USA", "Mexico", "Canada",
-  "Ecuador", "Colombia", "Uruguay", "Chile", "Venezuela", "Bolivia",
-  "Peru", "Paraguay", "Morocco", "Senegal", "Nigeria", "Egypt", "Ghana",
-  "Cameroon", "Tunisia", "South Africa", "Algeria", "Japan", "South Korea",
-  "Australia", "Iran", "Saudi Arabia", "Qatar", "Iraq", "New Zealand",
-  "Panama", "Costa Rica", "Honduras", "Jamaica",
+  // Group A
+  "Mexico", "South Africa", "South Korea", "Czech Republic",
+  // Group B
+  "Canada", "Bosnia and Herzegovina", "Qatar", "Switzerland",
+  // Group C
+  "Brazil", "Morocco", "Haiti", "Scotland",
+  // Group D
+  "USA", "Paraguay", "Australia", "Turkey",
+  // Group E
+  "Germany", "Ecuador", "Ivory Coast", "Curaçao",
+  // Group F
+  "Netherlands", "Japan", "Sweden", "Tunisia",
+  // Group G
+  "Belgium", "Egypt", "Iran", "New Zealand",
+  // Group H
+  "Spain", "Uruguay", "Saudi Arabia", "Cape Verde",
+  // Group I
+  "France", "Senegal", "Norway", "Iraq",
+  // Group J
+  "Argentina", "Austria", "Algeria", "Jordan",
+  // Group K
+  "Portugal", "Colombia", "DR Congo", "Uzbekistan",
+  // Group L
+  "England", "Croatia", "Ghana", "Panama",
 ];
 
 // ─── Group stage fixtures ─────────────────────────────────────────────────────

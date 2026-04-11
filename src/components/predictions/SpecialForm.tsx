@@ -42,7 +42,7 @@ export function SpecialForm({ initial = {}, onChange, locked }: SpecialFormProps
     const next = { ...vals, [key]: value };
     setVals(next);
     setSearches((s) => ({ ...s, [key]: "" }));
-    onChange(next as SpecialPrediction & { top_scorer: string });
+    onChange(next as unknown as SpecialPrediction & { top_scorer: string });
   }
 
   return (

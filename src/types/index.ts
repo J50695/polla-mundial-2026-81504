@@ -96,6 +96,20 @@ export interface LeaderboardEntry {
   prize_eligible: boolean;
 }
 
+// ─── Actual results ───────────────────────────────────────────────────────────
+
+export interface ActualResults {
+  matches: Match[];
+  teamsByPhase: Partial<Record<Phase, string[]>>;
+  special: {
+    champion: string;
+    runner_up: string;
+    third: string;
+    fourth: string;
+    top_scorer: string;
+  };
+}
+
 // ─── Admin ────────────────────────────────────────────────────────────────────
 
 export interface TournamentConfig {

@@ -98,13 +98,17 @@ export default function RegisterPage() {
               podrás ingresar tus predicciones usando el enlace de abajo.
             </p>
 
-            <div className="rounded-xl border border-amber-400/30 bg-amber-400/10 p-4 text-left">
-              <p className="text-xs text-amber-400 font-semibold mb-2">Tu enlace de predicciones:</p>
-              <p className="text-xs text-white font-mono break-all">{predLink}</p>
-            </div>
+            <a
+              href={predLink}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="block w-full rounded-xl border border-amber-400/60 bg-amber-400 px-4 py-3 text-center text-sm font-black text-black hover:bg-amber-300 transition-colors"
+            >
+              👉 Abrir mis predicciones
+            </a>
 
             <p className="text-xs text-white/40">
-              Guarda este enlace — te lo enviaremos también por email y WhatsApp una vez confirmemos tu pago.
+              Guarda ese enlace — es tuyo para toda la polla. Te lo enviaremos también por WhatsApp una vez confirmemos tu pago.
             </p>
 
             <div className="space-y-2 text-sm text-white/60 bg-white/5 rounded-xl p-4 text-left">

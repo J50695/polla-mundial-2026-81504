@@ -15,6 +15,7 @@ export interface Participant {
 
 export type Phase =
   | "group"
+  | "round_of_32"
   | "round_of_16"
   | "quarter_final"
   | "semi_final"
@@ -75,6 +76,7 @@ export interface PredictionSet {
 export interface ScoreBreakdown {
   group_exact: number;
   group_result: number;
+  round_of_32: number;
   round_of_16: number;
   quarter_final: number;
   semi_final: number;

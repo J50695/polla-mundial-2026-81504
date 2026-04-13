@@ -13,7 +13,8 @@ import type {
 export const POINTS = {
   GROUP_EXACT_SCORE: 5,
   GROUP_CORRECT_RESULT: 3,
-  ROUND_OF_16_TEAM: 3,
+  ROUND_OF_32_TEAM: 2,   // picking a team that makes it past Round of 32
+  ROUND_OF_16_TEAM: 3,   // Round of 16 (Octavos)
   QUARTER_FINAL_TEAM: 5,
   SEMI_FINAL_TEAM: 8,
   THIRD_PLACE_TEAM: 10,
@@ -68,6 +69,7 @@ export function scoreGroupPrediction(
 
 const KNOCKOUT_POINTS: Record<Phase, number> = {
   group: 0,
+  round_of_32: POINTS.ROUND_OF_32_TEAM,
   round_of_16: POINTS.ROUND_OF_16_TEAM,
   quarter_final: POINTS.QUARTER_FINAL_TEAM,
   semi_final: POINTS.SEMI_FINAL_TEAM,
@@ -148,6 +150,7 @@ export function scorePredictionSet(
   const total =
     groupExact +
     groupResult +
+    (knockoutScores.round_of_32 ?? 0) +
     (knockoutScores.round_of_16 ?? 0) +
     (knockoutScores.quarter_final ?? 0) +
     (knockoutScores.semi_final ?? 0) +
@@ -162,6 +165,7 @@ export function scorePredictionSet(
   return {
     group_exact: groupExact,
     group_result: groupResult,
+    round_of_32: knockoutScores.round_of_32 ?? 0,
     round_of_16: knockoutScores.round_of_16 ?? 0,
     quarter_final: knockoutScores.quarter_final ?? 0,
     semi_final: knockoutScores.semi_final ?? 0,

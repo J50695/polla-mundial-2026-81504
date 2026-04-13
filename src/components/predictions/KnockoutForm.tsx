@@ -25,6 +25,7 @@ const PHASE_CONFIG: {
   pts: number;
   emoji: string;
 }[] = [
+  { phase: "round_of_32", label: "Ronda de 32", slots: 32, pts: POINTS.ROUND_OF_32_TEAM, emoji: "🌍" },
   { phase: "round_of_16", label: "Octavos de Final", slots: 16, pts: POINTS.ROUND_OF_16_TEAM, emoji: "⚽" },
   { phase: "quarter_final", label: "Cuartos de Final", slots: 8, pts: POINTS.QUARTER_FINAL_TEAM, emoji: "🔥" },
   { phase: "semi_final", label: "Semifinales", slots: 4, pts: POINTS.SEMI_FINAL_TEAM, emoji: "⚡" },

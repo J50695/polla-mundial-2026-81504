@@ -258,7 +258,7 @@ export default function AdminPage() {
             Ingresa los resultados reales. El sistema recalcula los puntajes automáticamente.
           </p>
 
-          {(["group", "round_of_16", "quarter_final", "semi_final", "third_place", "final"] as const).map((phase) => {
+          {(["group", "round_of_32", "round_of_16", "quarter_final", "semi_final", "third_place", "final"] as const).map((phase) => {
             const phaseMatches = data?.matches.filter((m) => m.phase === phase) ?? [];
             if (phaseMatches.length === 0) return null;
 

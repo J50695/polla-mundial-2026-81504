@@ -178,12 +178,14 @@ function buildGroupFixtures(): Omit<Match, "home_goals" | "away_goals" | "result
 function buildKnockoutPlaceholders(): Omit<Match, "home_goals" | "away_goals" | "result_locked">[] {
   const knockout: Omit<Match, "home_goals" | "away_goals" | "result_locked">[] = [];
 
+  // WC2026 has 48 teams → 32 advance from groups → full expanded knockout bracket
   const phases: { phase: Phase; count: number; startDate: string; label: string }[] = [
-    { phase: "round_of_16", count: 8, startDate: "2026-07-02", label: "R16" },
-    { phase: "quarter_final", count: 4, startDate: "2026-07-10", label: "QF" },
-    { phase: "semi_final", count: 2, startDate: "2026-07-14", label: "SF" },
-    { phase: "third_place", count: 1, startDate: "2026-07-18", label: "3P" },
-    { phase: "final", count: 1, startDate: "2026-07-19", label: "F" },
+    { phase: "round_of_32", count: 16, startDate: "2026-06-28", label: "R32" }, // 16 matches, Jun 28–Jul 3
+    { phase: "round_of_16", count: 8,  startDate: "2026-07-04", label: "R16" }, // 8 matches,  Jul 4–7
+    { phase: "quarter_final", count: 4, startDate: "2026-07-09", label: "QF" }, // 4 matches,  Jul 9–11
+    { phase: "semi_final", count: 2,   startDate: "2026-07-14", label: "SF" },  // 2 matches,  Jul 14–15
+    { phase: "third_place", count: 1,  startDate: "2026-07-18", label: "3P" },  // Jul 18
+    { phase: "final", count: 1,        startDate: "2026-07-19", label: "F" },   // Jul 19 MetLife
   ];
 
   let matchNumber = 73; // group stage has 72 matches (12 groups × 6)
@@ -219,6 +221,7 @@ export const ALL_MATCHES: Match[] = [
 
 export const PHASE_LABELS: Record<string, string> = {
   group: "Fase de Grupos",
+  round_of_32: "Ronda de 32",
   round_of_16: "Octavos de Final",
   quarter_final: "Cuartos de Final",
   semi_final: "Semifinales",

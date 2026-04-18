@@ -60,10 +60,18 @@ export default function HomePage() {
               🏆 Ver Clasificación
             </Button>
           </Link>
+          <Link href="/predicciones">
+            <Button size="lg" variant="secondary">
+              🔍 Ver Predicciones
+            </Button>
+          </Link>
         </div>
 
         <p className="text-xs text-white/30">
           Mínimo 20 participantes · Si no se alcanza el mínimo se devuelve el dinero
+        </p>
+        <p className="text-xs text-amber-400/70 font-medium">
+          🎯 Puedes comprar varios puestos con una sola inscripción — cada puesto tiene sus propias predicciones
         </p>
       </section>
 

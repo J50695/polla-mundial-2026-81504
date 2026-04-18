@@ -7,6 +7,7 @@ import { cn } from "@/lib/utils";
 const nav = [
   { href: "/", label: "Inicio" },
   { href: "/leaderboard", label: "Clasificación" },
+  { href: "/predicciones", label: "Predicciones" },
 ];
 
 export function Header() {

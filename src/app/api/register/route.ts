@@ -41,7 +41,7 @@ export async function POST(req: NextRequest) {
           whatsapp: whatsapp.trim(),
           payment_reference: payment_reference.trim(),
         })
-        .select("registration_token")
+        .select("id, registration_token")
         .single();
 
       if (error) {
@@ -49,10 +49,10 @@ export async function POST(req: NextRequest) {
         return NextResponse.json({ error: "Error al registrar. Intenta de nuevo." }, { status: 500 });
       }
 
-      // Create empty prediction set for this spot
+      // Create empty prediction set using the participant's UUID id
       await supabase
         .from("prediction_sets")
-        .insert({ participant_id: participant.registration_token });
+        .insert({ participant_id: participant.id });
 
       tokens.push(participant.registration_token);
     }

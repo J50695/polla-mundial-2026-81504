@@ -20,6 +20,7 @@ export async function GET() {
     score: {
       group_exact: row.group_exact,
       group_result: row.group_result,
+      round_of_32: row.round_of_32 ?? 0,
       round_of_16: row.round_of_16,
       quarter_final: row.quarter_final,
       semi_final: row.semi_final,

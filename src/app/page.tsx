@@ -9,6 +9,7 @@ const ENTRY_FEE = 150_000;
 const scoring = [
   { label: "Marcador exacto (grupos)", pts: POINTS.GROUP_EXACT_SCORE + POINTS.GROUP_CORRECT_RESULT, detail: "5 pts marcador + 3 pts resultado" },
   { label: "Resultado correcto (grupos)", pts: POINTS.GROUP_CORRECT_RESULT, detail: "Gana local, empate o gana visitante" },
+  { label: "Equipo en Ronda de 32", pts: POINTS.ROUND_OF_32_TEAM, detail: "Por cada equipo acertado" },
   { label: "Equipo en Octavos", pts: POINTS.ROUND_OF_16_TEAM, detail: "Por cada equipo acertado" },
   { label: "Equipo en Cuartos", pts: POINTS.QUARTER_FINAL_TEAM, detail: "Por cada equipo acertado" },
   { label: "Equipo en Semis", pts: POINTS.SEMI_FINAL_TEAM, detail: "Por cada equipo acertado" },

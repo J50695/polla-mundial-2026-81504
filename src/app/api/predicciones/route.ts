@@ -31,12 +31,12 @@ export async function GET() {
         knockout_predictions (phase, slot, team),
         special_predictions (champion, runner_up, third, fourth, top_scorer)
       `)
-      .in("participant_id", participants.map((p) => p.registration_token));
+      .in("participant_id", participants.map((p) => p.id));
 
     const predMap = new Map(predSets?.map((s) => [s.participant_id, s]) ?? []);
 
     const result = participants.map((p) => {
-      const preds = predMap.get(p.registration_token);
+      const preds = predMap.get(p.id);
       return {
         name: p.name,
         registered_at: p.created_at,

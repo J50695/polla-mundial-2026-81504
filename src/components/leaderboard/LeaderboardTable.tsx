@@ -50,6 +50,7 @@ export function LeaderboardTable({ entries, highlightId }: LeaderboardTableProps
             const isHighlight = entry.participant_id === highlightId;
             const groupPts = entry.score.group_exact + entry.score.group_result;
             const phasePts =
+              (entry.score.round_of_32 ?? 0) +
               entry.score.round_of_16 +
               entry.score.quarter_final +
               entry.score.semi_final +
